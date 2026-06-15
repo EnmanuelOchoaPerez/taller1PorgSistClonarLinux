@@ -1,13 +1,8 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
-#include <ctype.h>
 #include "usuarios.h"
 #include "log.h"
 
-//OCHOA PEREZ ENMANUEL IGNACIO
 //CHUNG VELASTEGUI KENNY NOE
+//OCHOA PEREZ ENMANUEL IGNACIO
 
 int main() {
     Usuario nuevoUsuario;

@@ -9,6 +9,9 @@ void modificar_usuario();
 void bloquear_desbloquear_usuario();
 void eliminar_usuario();
 
+#define MAX_USERS 20
+#define MAX_STR_LEN 16
+
 typedef struct {
     int id;
     char usuario[MAX_STR_LEN];
@@ -18,11 +21,3 @@ typedef struct {
     int estado;
 } Usuario;
 
-#define MAX_USERS 20
-#define MAX_STR_LEN 16
-
-Usuario usuarios[MAX_USERS];
-int total_usuarios = 0;
-int idUsuario = 1;
-
-#endif

@@ -1,8 +1,5 @@
 #include "log.h"
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
 #include <ctype.h>
 
 void cargar_usuarios();
@@ -13,6 +10,10 @@ void listar_usuarios();
 void modificar_usuario();
 void bloquear_desbloquear_usuario();
 void eliminar_usuario();
+
+Usuario usuarios[MAX_USERS];
+int total_usuarios = 0;
+int idUsuario = 1;
 
 typedef struct {
     int id;
