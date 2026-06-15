@@ -3,6 +3,8 @@
 #include <string.h>
 #include <time.h>
 #include <ctype.h>
+#include "usuarios.h"
+#include "log.h"
 
 #define MAX_USERS 20
 #define MAX_STR_LEN 16
