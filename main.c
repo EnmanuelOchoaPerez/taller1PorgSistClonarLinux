@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <unistd.h>
-#include "usuarios.h"
+#include "usuario.h"
 #include "log.h"
+#include <bits/getopt_core.h>
 
 //CHUNG VELASTEGUI KENNY NOE
 //OCHOA PEREZ ENMANUEL IGNACIO
@@ -75,7 +76,7 @@ int main(int argc, char *argv[]) {
             case '4': bloquear_desbloquear_usuario(); break;
             case '5': eliminar_usuario(); break;
             case '0':
-                guardar_usuarios();
+                guardar_usuarios(archivo_usuarios);
                 printf("Archivos guardados. Saliendo del sistema...\n");
             return 0;    
             default:
