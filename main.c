@@ -1,11 +1,14 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <unistd.h>
 #include "usuario.h"
 #include "log.h"
 #include <bits/getopt_core.h>
 
-//CHUNG VELASTEGUI KENNY NOE
+//VERA HERRERA KEVIN ALBERTO
 //OCHOA PEREZ ENMANUEL IGNACIO
+
+//malloc es mas eficiente, por eso escogimos ese.
 
 int main(int argc, char *argv[]) {
     // Archivos por defecto (cuando no se envían opciones)
@@ -46,7 +49,6 @@ int main(int argc, char *argv[]) {
     }
 
     // Al iniciar el programa se cargan los datos usando las variables asignadas
-    // NOTA: Asegúrate de adaptar tus funciones para que acepten estos strings si no lo hacían.
     cargar_usuarios(archivo_usuarios); 
     inicializar_log(archivo_log);
 
@@ -77,10 +79,15 @@ int main(int argc, char *argv[]) {
             case '5': eliminar_usuario(); break;
             case '0':
                 guardar_usuarios(archivo_usuarios);
+                liberar_usuarios();  // Liberar memoria dinámica antes de salir
                 printf("Archivos guardados. Saliendo del sistema...\n");
             return 0;    
             default:
                 printf("\n[ERROR] Opcion invalida. Intente nuevamente.\n");
         }
     }while (o != '0');
+
+    // Liberar memoria al salir (por si acaso)
+    liberar_usuarios();
+    return 0;
 }
