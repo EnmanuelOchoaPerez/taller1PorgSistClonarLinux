@@ -1,13 +1,55 @@
+#include <stdio.h>
+#include <unistd.h>
 #include "usuarios.h"
 #include "log.h"
 
 //CHUNG VELASTEGUI KENNY NOE
 //OCHOA PEREZ ENMANUEL IGNACIO
 
-int main() {
+int main(int argc, char *argv[]) {
+    // Archivos por defecto (cuando no se envían opciones)
+    char *archivo_usuarios = "usuarios.dat"; 
+    char *archivo_log = "transacciones.log";
+    int eliminar_log_previo = 0;
+    
+    int opt;
+
+    // Procesar las opciones de la línea de comandos
+    // "u:a:n" significa: -u requiere argumento, -a requiere argumento, -n no requiere
+    while ((opt = getopt(argc, argv, "u:a:n")) != -1) {
+        switch (opt) {
+            case 'u':
+                archivo_usuarios = optarg;
+                break;
+            case 'a':
+                archivo_log = optarg;
+                break;
+            case 'n':
+                eliminar_log_previo = 1;
+                break;
+            default:
+                fprintf(stderr, "Uso: %s [-u archivo_usuarios] [-a archivo_log] [-n]\n", argv[0]);
+                return 1;
+        }
+    }
+
+    // Lógica para eliminar el log anterior si se pasa la opción -n
+    if (eliminar_log_previo) {
+        // Intentamos eliminar el archivo (remove devuelve 0 si tiene éxito)
+        if (remove(archivo_log) == 0) {
+            printf("[INFO] Log anterior eliminado correctamente.\n");
+        } else {
+            // No siempre es un error crítico (puede que el archivo simplemente no existiera aún)
+            printf("[INFO] No se pudo eliminar el log anterior (puede que no exista).\n");
+        }
+    }
+
+    // Al iniciar el programa se cargan los datos usando las variables asignadas
+    // NOTA: Asegúrate de adaptar tus funciones para que acepten estos strings si no lo hacían.
+    cargar_usuarios(archivo_usuarios); 
+    inicializar_log(archivo_log);
+
     Usuario nuevoUsuario;
-    //Al iniciar el programa carga todos los usuarios en memoria
-    cargar_usuarios() ;
 
     char o; 
 

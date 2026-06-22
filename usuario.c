@@ -34,8 +34,8 @@ int buscar_usuario(const char *termino) {
     }
     return -1;
 }
-void guardar_usuarios() {
-    FILE *archivo = fopen("usuarios.dat", "w");
+void guardar_usuarios(const char *ruta_archivo) {
+    FILE *archivo = fopen(ruta_archivo, "w");
     if (archivo == NULL) {
         printf("[ERROR] No se pudo guardar usuarios.dat\n");
         return;
@@ -208,8 +208,8 @@ void eliminar_usuario() {
         } else{printf("\n[Aviso] Entrada invalida.\n");}
     }while (confirmacion != 'n');
 }
-void cargar_usuarios() {
-    FILE *archivo = fopen("usuarios.dat", "r");
+void cargar_usuarios(const char *ruta_archivo) {
+    FILE *archivo = fopen(ruta_archivo, "r");
     if (archivo == NULL) return; 
 
     char linea[128];

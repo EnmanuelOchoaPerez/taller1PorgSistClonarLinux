@@ -1,7 +1,7 @@
 #pragma once
 
-void cargar_usuarios();
-void guardar_usuarios();
+void cargar_usuarios(const char *ruta_archivo);
+void guardar_usuarios(const char *ruta_archivo);
 int  buscar_usuario(const char *termino);
 void crear_usuario();
 void listar_usuarios();
